@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mashinalar Katalogi</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="nav-title">Mashinalar Katalogi</h1>
+        <div class="nav-actions">
+          <button class="btn btn-primary" id="addCarBtn">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Qo'shish
+          </button>
+          <button class="theme-toggle" id="themeToggle">
+            <svg
+              class="icon sun-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg
+              class="icon moon-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="container">
+        <div class="cars-grid" id="carsGrid"></div>
+      </div>
+    </main>
+
+    <div class="modal" id="addCarModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Yangi Mashina Qo'shish</h2>
+          <button class="modal-close" id="closeAddModal">&times;</button>
+        </div>
+        <form class="modal-form" id="addCarForm">
+          <div class="form-group">
+            <label for="addName">Mashina nomi:</label>
+            <input type="text" id="addName" required />
+          </div>
+          <div class="form-group">
+            <label for="addTrim">Trim:</label>
+            <input type="text" id="addTrim" required />
+          </div>
+          <div class="form-group">
+            <label for="addGeneration">Avlod:</label>
+            <input type="text" id="addGeneration" required />
+          </div>
+          <div class="form-group">
+            <label for="addYear">Yil:</label>
+            <input type="number" id="addYear" min="1900" max="2024" required />
+          </div>
+          <div class="form-group">
+            <label for="addColor">Rang:</label>
+            <input type="color" id="addColor" required />
+          </div>
+          <div class="form-group">
+            <label for="addColorName">Rang nomi:</label>
+            <input type="text" id="addColorName" required />
+          </div>
+          <div class="form-group">
+            <label for="addCategory">Turkum:</label>
+            <select id="addCategory" required>
+              <option value="">Tanlang</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Kupe">Kupe</option>
+              <option value="Krossover">Krossover</option>
+              <option value="Universal">Universal</option>
+              <option value="Off-road">Off-road</option>
+              <option value="Pikap">Pikap</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="addDoorCount">Eshiklar soni:</label>
+            <input type="number" id="addDoorCount" min="2" max="5" required />
+          </div>
+          <div class="form-group">
+            <label for="addSeatCount">O'rindiqlar soni:</label>
+            <input type="number" id="addSeatCount" min="2" max="8" required />
+          </div>
+          <div class="form-group">
+            <label for="addMaxSpeed">Maksimal tezlik:</label>
+            <input
+              type="text"
+              id="addMaxSpeed"
+              placeholder="210 km/h"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="addAcceleration">Tezlanish:</label>
+            <input
+              type="text"
+              id="addAcceleration"
+              placeholder="0-100 km/h: 8.6s"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="addEngine">Dvigatel:</label>
+            <input type="text" id="addEngine" required />
+          </div>
+          <div class="form-group">
+            <label for="addHorsepower">Ot kuchi:</label>
+            <input
+              type="number"
+              id="addHorsepower"
+              min="50"
+              max="1000"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="addFuelType">Yoqilg'i turi:</label>
+            <select id="addFuelType" required>
+              <option value="">Tanlang</option>
+              <option value="Benzin">Benzin</option>
+              <option value="Dizel">Dizel</option>
+              <option value="Gibrid">Gibrid</option>
+              <option value="Elektrik">Elektrik</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="addCountry">Mamlakat:</label>
+            <input type="text" id="addCountry" required />
+          </div>
+          <div class="form-group">
+            <label for="addDescription">Tavsif:</label>
+            <textarea id="addDescription" rows="3" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancelAdd">
+              Bekor qilish
+            </button>
+            <button type="submit" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="editCarModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Mashinani Tahrirlash</h2>
+          <button class="modal-close" id="closeEditModal">&times;</button>
+        </div>
+        <form class="modal-form" id="editCarForm">
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label for="editName">Mashina nomi:</label>
+            <input type="text" id="editName" required />
+          </div>
+          <div class="form-group">
+            <label for="editTrim">Trim:</label>
+            <input type="text" id="editTrim" required />
+          </div>
+          <div class="form-group">
+            <label for="editGeneration">Avlod:</label>
+            <input type="text" id="editGeneration" required />
+          </div>
+          <div class="form-group">
+            <label for="editYear">Yil:</label>
+            <input type="number" id="editYear" min="1900" max="2024" required />
+          </div>
+          <div class="form-group">
+            <label for="editColor">Rang:</label>
+            <input type="color" id="editColor" required />
+          </div>
+          <div class="form-group">
+            <label for="editColorName">Rang nomi:</label>
+            <input type="text" id="editColorName" required />
+          </div>
+          <div class="form-group">
+            <label for="editCategory">Turkum:</label>
+            <select id="editCategory" required>
+              <option value="">Tanlang</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Kupe">Kupe</option>
+              <option value="Krossover">Krossover</option>
+              <option value="Universal">Universal</option>
+              <option value="Off-road">Off-road</option>
+              <option value="Pikap">Pikap</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editDoorCount">Eshiklar soni:</label>
+            <input type="number" id="editDoorCount" min="2" max="5" required />
+          </div>
+          <div class="form-group">
+            <label for="editSeatCount">O'rindiqlar soni:</label>
+            <input type="number" id="editSeatCount" min="2" max="8" required />
+          </div>
+          <div class="form-group">
+            <label for="editMaxSpeed">Maksimal tezlik:</label>
+            <input
+              type="text"
+              id="editMaxSpeed"
+              placeholder="210 km/h"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="editAcceleration">Tezlanish:</label>
+            <input
+              type="text"
+              id="editAcceleration"
+              placeholder="0-100 km/h: 8.6s"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="editEngine">Dvigatel:</label>
+            <input type="text" id="editEngine" required />
+          </div>
+          <div class="form-group">
+            <label for="editHorsepower">Ot kuchi:</label>
+            <input
+              type="number"
+              id="editHorsepower"
+              min="50"
+              max="1000"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="editFuelType">Yoqilg'i turi:</label>
+            <select id="editFuelType" required>
+              <option value="">Tanlang</option>
+              <option value="Benzin">Benzin</option>
+              <option value="Dizel">Dizel</option>
+              <option value="Gibrid">Gibrid</option>
+              <option value="Elektrik">Elektrik</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editCountry">Mamlakat:</label>
+            <input type="text" id="editCountry" required />
+          </div>
+          <div class="form-group">
+            <label for="editDescription">Tavsif:</label>
+            <textarea id="editDescription" rows="3" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancelEdit">
+              Bekor qilish
+            </button>
+            <button type="submit" class="btn btn-primary">Saqlash</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="deleteModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Mashinani O'chirish</h2>
+          <button class="modal-close" id="closeDeleteModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Rostan ham bu mashinani o'chirmoqchimisiz?</p>
+          <div class="car-preview" id="deleteCarPreview"></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelDelete">
+            Yo'q
+          </button>
+          <button type="button" class="btn btn-danger" id="confirmDelete">
+            Ha
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="detailsModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Mashina Tafsilotlari</h2>
+          <button class="modal-close" id="closeDetailsModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="car-details" id="carDetailsContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
